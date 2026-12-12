@@ -1,4 +1,4 @@
-const C="stageclick-v2";
+const C="stageclick-v3";
 const LOCAL=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png"];
 const CDN=["https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&display=swap"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(LOCAL);await Promise.all(CDN.map(u=>fetch(new Request(u,{mode:"no-cors"})).then(r=>c.put(u,r)).catch(()=>{})));self.skipWaiting()})())});
