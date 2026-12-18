@@ -19,7 +19,7 @@
 <style>
 :root{--bg:#0a0a0c;--card:#141419;--card2:#1e1e26;--line:#2a2a35;--tx:#f4f4f8;--mut:#8d8d9e;--ac:#ffb020;--acd:#2b2108;--bad:#ff4d5e;--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;min-width:0}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.3 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 14px calc(80px + env(safe-area-inset-bottom,0px));max-width:560px;margin-inline:auto;overflow-x:clip}
+body{margin:0;background:radial-gradient(120% 60% at 50% 18%,#21190a 0,#0a0a0c 62%) fixed var(--bg);color:var(--tx);font:16px/1.3 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 14px calc(80px + env(safe-area-inset-bottom,0px));max-width:560px;margin-inline:auto;overflow-x:clip}
 button,select,input,textarea{font:inherit;color:var(--tx)}
 button{background:var(--card2);border:0;border-radius:16px;min-height:52px;font-weight:700;font-size:18px;cursor:pointer}
 button:active{filter:brightness(1.35);transform:scale(.97)}
@@ -27,6 +27,8 @@ button:focus-visible,.dot:focus-visible{outline:3px solid var(--ac);outline-offs
 .view{display:none}.view.on{display:block}
 .hide{display:none!important}
 .hint{color:var(--mut);font-size:13px;text-align:center;margin:4px 0}
+.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -39,18 +41,22 @@ button:focus-visible,.dot:focus-visible{outline:3px solid var(--ac);outline-offs
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 .brand{display:flex;justify-content:space-between;align-items:center;min-height:30px}
 .brand b{font:800 18px/1 var(--cond);letter-spacing:1px}.brand b span{color:var(--ac)}
-.inst{min-height:34px;padding:0 12px;font-size:13px;background:var(--acd);color:var(--ac);border-radius:99px}
+.inst{min-height:36px;padding:0 12px;font-size:14px;background:none;border:1.5px solid var(--ac);color:var(--ac);border-radius:99px}
+.brand b{font-size:20px;letter-spacing:2px}
 .song{font-family:var(--cond);font-weight:700;font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .song small{color:var(--mut);font-weight:600;margin-right:6px}
-.gear{min-height:44px;min-width:44px;padding:0 14px;font-size:15px;background:var(--card);color:var(--mut)}
-.ring{position:relative;width:min(72vw,34vh,330px);aspect-ratio:1;margin:24px auto 18px;border-radius:50%;border:6px solid var(--line);transition:border-color .12s,box-shadow .12s}
+.gear{min-height:48px;min-width:48px;padding:0;font-size:22px;border-radius:50%;background:none;border:2px solid var(--line);color:var(--tx)}
+.song{font-size:26px;letter-spacing:.2px}
+.ring{position:relative;width:min(72vw,34vh,330px);aspect-ratio:1;margin:32px auto 24px;border-radius:50%;border:4px solid var(--line);transition:border-color .12s,box-shadow .12s}
 .ring.hit{border-color:#cfcfdb;box-shadow:0 0 28px #ffffff22;transition:none}
 .ring.hit.a2{border-color:var(--ac);box-shadow:0 0 40px #ffb02055,inset 0 0 40px #ffb02022}
 .ring.silent{border-color:var(--line);box-shadow:none;border-style:dashed}
+.ring::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:repeating-conic-gradient(#3a3a48 0 .7deg,transparent .7deg 6deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));mask:radial-gradient(closest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));pointer-events:none}
+.ring.hit.a2::before{background:repeating-conic-gradient(var(--ac) 0 .7deg,transparent .7deg 6deg)}
 .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .bpm{font-family:var(--cond);font-weight:800;font-size:min(30vw,15vh,128px);line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-1px}
-.unit{color:var(--mut);font-size:14px;font-weight:600}
-.sum{margin:10px auto 0;min-height:36px;padding:0 14px;border-radius:99px;font-size:15px;background:var(--card);color:var(--tx)}
+.unit{color:var(--ac);font:700 16px/1 var(--cond);letter-spacing:2px;margin-top:4px}
+.sum{margin:12px auto 0;min-height:40px;padding:0 16px;border-radius:99px;font:700 18px/1 var(--cond);background:none;border:1.5px solid var(--line);color:var(--tx)}
 .dot{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--card2);border:3px solid var(--bg);display:grid;place-items:center;font:700 14px/1 var(--cond);color:var(--mut);cursor:pointer}
 .dot.a2{background:var(--acd);color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
 .dot.a0{opacity:.4;background:var(--bg);box-shadow:0 0 0 2px #555 inset}
@@ -59,23 +65,31 @@ button:focus-visible,.dot:focus-visible{outline:3px solid var(--ac);outline-offs
 .dot.on.a2{background:var(--ac);color:#201400;box-shadow:0 0 26px var(--ac)}
 .ring.silent .dot.on{background:#4a4a58;box-shadow:none;color:var(--mut)}
 .badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}
-.badge{min-height:32px;font-size:14px;padding:0 12px;border-radius:99px;background:var(--acd);color:var(--ac)}
-.badge.today{background:var(--card);color:var(--mut)}
-input[type=range]{width:100%;height:40px;accent-color:var(--ac);margin:0;padding:0;border:0;background:none}
+.badge{min-height:36px;font:700 17px/1 var(--cond);padding:0 10px;border-radius:10px;background:none;color:var(--ac)}
+.badge.today{color:var(--mut)}
+input[type=range]{width:100%;height:44px;margin:0;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ac) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:9px;background:var(--ac)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--ac);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--ac)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ac);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--ac)}
 .row{display:grid;gap:8px;margin:8px 0}
 .r4{grid-template-columns:repeat(4,minmax(0,1fr))}.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 2.4fr 1fr}
-.r4 button{min-height:48px;font-family:var(--cond);font-size:22px;background:var(--card)}
+.r4{gap:0;background:var(--card);border-radius:16px;overflow:hidden}
+.r4 button{min-height:52px;font-family:var(--cond);font-size:24px;background:none;border-radius:0}
+.r4 button+button{box-shadow:inset 1px 0 0 var(--line)}
 .play{min-height:92px;font-family:var(--cond);font-size:38px;font-weight:800;background:var(--ac);color:#201400;letter-spacing:1px}
 .play.run{background:var(--bad);color:#fff}
-.nav{min-height:92px;font-size:26px;background:var(--card)}
-.big{min-height:60px;font-family:var(--cond);font-size:22px;background:var(--card)}
-#mute.on{background:var(--bad);color:#fff}
+.nav{min-height:92px;font-size:28px;background:none;border:2px solid var(--line);color:var(--tx)}
+.big{min-height:60px;font-family:var(--cond);font-size:24px;background:none;border:2px solid var(--line)}
+#mute.on{background:none;border-color:var(--bad);color:var(--bad)}
+.play .i{width:.9em;height:.9em}
 </style>
 <div id="v1" class="view on">
-  <div class="brand"><b>STAGE<span>CLICK</span></b><button class="inst hide" id="instBtn">⬇ Instalar</button></div>
+  <div class="brand"><b>STAGE<span>CLICK</span></b><button class="inst hide" id="instBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button></div>
   <div class="top">
     <div class="song" id="songName">Modo libre</div>
-    <button class="gear" id="openSet" aria-label="Ajustes">⚙ Ajustes</button>
+    <button class="gear" id="openSet" aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </div>
   <div class="ring" id="ring">
     <div class="mid">
@@ -91,13 +105,13 @@ input[type=range]{width:100%;height:40px;accent-color:var(--ac);margin:0;padding
     <button data-d="-5">−5</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="5">+5</button>
   </div>
   <div class="row r3">
-    <button class="nav" id="prev" aria-label="Canción anterior">⏮</button>
-    <button class="play" id="play">▶ PLAY</button>
-    <button class="nav" id="next" aria-label="Canción siguiente">⏭</button>
+    <button class="nav" id="prev" aria-label="Canción anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg></button>
+    <button class="play" id="play">PLAY</button>
+    <button class="nav" id="next" aria-label="Canción siguiente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14"/><path d="M5 5l10 7-10 7z" fill="currentColor"/></svg></button>
   </div>
   <div class="row r2">
-    <button class="big" id="tap">TAP</button>
-    <button class="big" id="mute">🔊 Sonido</button>
+    <button class="big" id="tap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 15.5a1.5 1.5 0 0 1 2.5-1.7L9 16"/></svg>TAP</button>
+    <button class="big" id="mute">Sonido</button>
   </div>
   <p class="hint">Tocá un pulso del anillo: acento › normal › silencio</p>
 </div>
@@ -115,6 +129,8 @@ h3{margin:16px 0 8px;font-size:14px;color:var(--mut);font-weight:600}
 .chips{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .chip{min-height:50px;font-size:17px;background:var(--card2);font-family:var(--cond)}
 .chip.on{background:var(--ac);color:#201400}
+.chip{font-size:20px;flex-direction:column;gap:0}
+.it .t{display:block}
 .chip .ic{display:block;font-size:24px;line-height:1}
 .chip .lb{display:block;font:600 12px/1.2 Barlow,sans-serif;margin-top:2px}
 #subs .chip{min-height:64px}
@@ -142,25 +158,28 @@ h3{margin:16px 0 8px;font-size:14px;color:var(--mut);font-weight:600}
 </div>
 
 <style>
-.ttl{font-family:var(--cond);font-weight:800;font-size:34px;margin:6px 0 4px}
-.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}
+.ttl{font-family:var(--cond);font-weight:800;font-size:44px;margin:8px 0 2px;line-height:1}
+.card{background:none;border-top:1px solid var(--line);border-radius:0;padding:20px 0 22px;margin:0}
+.ttl+.card{border-top:0}
 .f{display:grid;gap:10px}
 input,select,textarea{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px;font-size:17px;width:100%;user-select:text}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac)}
 textarea{min-height:90px;font-size:13px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hd b{font-family:var(--cond);font-size:24px;font-weight:700}
-.tg{min-height:44px;min-width:76px;font-size:16px;background:var(--card2);color:var(--mut)}
-.tg.on{background:var(--ac);color:#201400}
+.hd b{font-family:var(--cond);font-size:28px;font-weight:800;line-height:1.05}
+.tg{min-height:40px;width:84px;flex:none;font:800 15px/1 var(--cond);letter-spacing:1px;background:var(--card2);color:var(--mut);border-radius:99px;position:relative;justify-content:flex-end;padding:0 14px}
+.tg::before{content:"";position:absolute;left:5px;top:5px;width:30px;height:30px;border-radius:50%;background:var(--mut);transition:transform .15s}
+.tg.on{background:var(--ac);color:#201400;justify-content:flex-start}
+.tg.on::before{transform:translateX(44px);background:#201400}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 label input{text-align:center;font:800 26px/1 var(--cond);padding:10px 6px}
 .st{color:var(--ac);font-weight:700;font-size:15px;min-height:20px}
 .desc{color:var(--mut);font-size:14px;margin:0}
-.clock{font-family:var(--cond);font-size:72px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
-.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .5s}
+.clock{font-family:var(--cond);color:var(--ac);font-size:104px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+.bar{height:16px;background:repeating-linear-gradient(90deg,var(--card2) 0 8px,transparent 8px 11px);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--ac) 0 8px,transparent 8px 11px);transition:width .5s}
 .sec{background:var(--card2)}
 </style>
 <div id="v3" class="view">
@@ -199,12 +218,12 @@ label input{text-align:center;font:800 26px/1 var(--cond);padding:10px 6px}
 </div>
 
 <style>
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--card);border-radius:16px;padding:8px 10px 6px 4px;margin:8px 0;border-left:4px solid transparent}
-.it.cur{border-left-color:var(--ac);background:#1a170f}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:none;border-radius:0;padding:8px 4px 6px 0;margin:0;border-bottom:1px solid var(--line);border-left:4px solid transparent}
+.it.cur{border-left-color:var(--ac);background:linear-gradient(90deg,#2b210866,transparent)}
 .it .t{background:none;text-align:left;padding:4px 8px;min-height:52px;font-size:19px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.it .t .n{color:var(--mut);font-family:var(--cond);margin-right:6px}
+.it .t .n{color:var(--mut);font:800 26px/1 var(--cond);margin-right:10px;vertical-align:-3px}
 .it .t small{display:block;color:var(--mut);font-weight:500;font-size:14px}
-.it .b{font:800 34px/1 var(--cond);text-align:right;font-variant-numeric:tabular-nums}
+.it .b{font:800 40px/1 var(--cond);text-align:right;font-variant-numeric:tabular-nums}
 .it .b small{display:block;font:600 11px/1 Barlow,sans-serif;color:var(--mut)}
 .it.cur .b{color:var(--ac)}
 .acts{grid-column:1/-1;display:flex;gap:4px;justify-content:flex-end}
@@ -212,9 +231,11 @@ label input{text-align:center;font:800 26px/1 var(--cond);padding:10px 6px}
 .acts button:hover{background:var(--card2)}
 .acts .rm{color:var(--bad)}
 .add{background:var(--ac);color:#201400}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#0a0a0cf2;border-top:1px solid var(--card2);max-width:560px;margin:auto;z-index:20}
-.tabs button{background:none;color:var(--mut);font-size:15px;min-height:52px;white-space:nowrap;padding:0 4px}
-.tabs button.on{background:var(--acd);color:var(--ac)}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 14px calc(6px + env(safe-area-inset-bottom,0px));background:#0a0a0cf0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--card2);max-width:560px;margin:auto;z-index:20}
+.tabs button{background:none;color:var(--mut);font-size:13px;font-weight:600;min-height:56px;white-space:nowrap;padding:0 4px;flex-direction:column;gap:3px;border-radius:12px;position:relative}
+.tabs button .i{width:24px;height:24px}
+.tabs button.on{color:var(--ac)}
+.tabs button.on::before{content:"";position:absolute;top:-5px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
 </style>
 <div id="v2" class="view">
   <div class="ttl">Setlist</div>
@@ -235,8 +256,8 @@ label input{text-align:center;font:800 26px/1 var(--cond);padding:10px 6px}
   <div class="card f">
     <div class="hd"><b>Respaldo</b></div>
     <div class="row r2" style="margin:0">
-      <button id="exp" class="sec">⬇ Exportar JSON</button>
-      <button id="impBtn" class="sec">⬆ Importar JSON</button>
+      <button id="exp" class="sec"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Exportar JSON</button>
+      <button id="impBtn" class="sec"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Importar JSON</button>
     </div>
     <input type="file" id="file" class="hide" accept=".json,application/json">
     <div class="hint" id="msg"></div>
@@ -261,20 +282,21 @@ label input{text-align:center;font:800 26px/1 var(--cond);padding:10px 6px}
 <div class="modal hide" id="guide" role="dialog" aria-label="Instalar StageClick"><div class="mbox">
   <b>Instalar StageClick</b><p class="desc">Funciona sin internet y en pantalla completa.</p>
   <div><h4>Android (Chrome, Edge, Brave)</h4><ol><li>Tocá el menú ⋮ arriba a la derecha.</li><li>Elegí “Instalar aplicación” o “Añadir a pantalla de inicio”.</li></ol></div>
-  <div><h4>iPhone / iPad (Safari)</h4><ol><li>Tocá Compartir (□↑).</li><li>Elegí “Agregar a inicio”.</li></ol></div>
+  <div><h4>iPhone / iPad (Safari)</h4><ol><li>Tocá el botón Compartir.</li><li>Elegí “Agregar a inicio”.</li></ol></div>
   <button class="add" id="gOk">Entendido</button>
 </div></div>
 <div id="toast" role="status"></div>
 
 <div class="tabs">
-  <button class="on" data-v="v1">🥁 Metrónomo</button>
-  <button data-v="v3">🎯 Práctica</button>
-  <button data-v="v2">📋 Setlist</button>
+  <button class="on" data-v="v1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l4.5 18h-15z"/><path d="M12 16l5-9"/><path d="M7 21h10"/></svg>Metrónomo</button>
+  <button data-v="v3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Práctica</button>
+  <button data-v="v2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></svg>Setlist</button>
 </div>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
+const IC={play:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>',stop:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',spk:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>',spkx:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',trend:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>',mute:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',clock:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'};
 const SIGS=[[2,4],[3,4],[4,4],[5,4],[6,8],[7,8],[9,8],[12,8]];
 const SUBS=["Negras","Corcheas","Tresillos","Semicorcheas"];
 const SUBI=["♩","♫","³","♬"],SUBL=["Negras","Corcheas","Tresillos","Semis"];
@@ -413,7 +435,7 @@ function showPrac(){
   const goal=S.goal*60000,pct=Math.min(100,prac.ms/goal*100);
   $("#clock").textContent=fmt(prac.ms);
   $("#barFill").style.width=pct+"%";
-  $("#goalTx").textContent=pct>=100?"¡Meta de "+S.goal+" min cumplida! 🎉":"Meta: "+S.goal+" min · faltan "+fmt(goal-prac.ms);
+  $("#goalTx").textContent=pct>=100?"¡Meta de "+S.goal+" min cumplida!":"Meta: "+S.goal+" min · faltan "+fmt(goal-prac.ms);
   badges();
 }
 
@@ -438,6 +460,7 @@ function heardTime(){
   }
   return ctx.currentTime-(ctx.outputLatency||ctx.baseLatency||0);
 }
+const rng=document.querySelectorAll('input[type=range]');
 function loop(now){
   if(S.playing&&ctx){
     let last=null;const h=heardTime()-S.lat/1000;
@@ -449,24 +472,25 @@ function loop(now){
     }
     if(+$("#bpm").textContent!==S.bpm){$("#bpm").textContent=S.bpm;$("#sl").value=S.bpm;$("#unit").textContent="BPM · "+tempoName(S.bpm);}
   }
+  for(const r of rng)r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
   tickPrac(now||performance.now());
   requestAnimationFrame(loop);
 }
 function status(b){
   const T=S.T,G=S.G;
   if(!T.on)$("#tSt").textContent="";
-  else if(S.bpm===T.target)$("#tSt").textContent="✔ Llegaste a "+T.target+" BPM";
+  else if(S.bpm===T.target)$("#tSt").textContent="Llegaste a "+T.target+" BPM";
   else $("#tSt").textContent=S.playing?"Próximo cambio en "+(T.every-(b%T.every))+" compás(es) · ahora "+S.bpm+" BPM":"Dale Play para empezar desde "+S.bpm+" BPM";
   if(!G.on)$("#gSt").textContent="";
   else if(!S.playing)$("#gSt").textContent="Suena "+G.play+", silencio "+G.mute+". Dale Play.";
-  else{const c=G.play+G.mute,p=b%c;$("#gSt").textContent=p<G.play?"Sonando · compás "+(p+1)+" de "+G.play:"🔇 Silencio · compás "+(p-G.play+1)+" de "+G.mute;}
+  else{const c=G.play+G.mute,p=b%c;$("#gSt").textContent=p<G.play?"Sonando · compás "+(p+1)+" de "+G.play:"Silencio · compás "+(p-G.play+1)+" de "+G.mute;}
   badges();
 }
 function badges(){
   const out=[];
-  if(S.T.on)out.push(`<button class="badge" data-go="v3">🎯 ${S.bpm} → ${S.T.target}</button>`);
-  if(S.G.on)out.push(`<button class="badge" data-go="v3">🔇 ${S.G.play}+${S.G.mute}</button>`);
-  out.push(`<button class="badge today" data-go="v3">⏱ Hoy ${fmt(prac.ms)}</button>`);
+  if(S.T.on)out.push(`<button class="badge" data-go="v3">${IC.trend}${S.bpm} → ${S.T.target}</button>`);
+  if(S.G.on)out.push(`<button class="badge" data-go="v3">${IC.mute}${S.G.play}+${S.G.mute}</button>`);
+  out.push(`<button class="badge today" data-go="v3">${IC.clock}Hoy ${fmt(prac.ms)}</button>`);
   const h=out.join("");if($("#badges").innerHTML!==h)$("#badges").innerHTML=h;
 }
 const accName=["silencio","normal","acento"];
@@ -490,10 +514,10 @@ function chips(box,items,sel,fn,html){
 const tempoName=b=>b<60?"Largo":b<76?"Adagio":b<108?"Andante":b<120?"Moderato":b<156?"Allegro":b<176?"Vivace":"Presto";
 function ui(){
   $("#bpm").textContent=S.bpm;$("#unit").textContent="BPM · "+tempoName(S.bpm);$("#sl").value=S.bpm;
-  $("#play").textContent=S.playing?"■ STOP":"▶ PLAY";
+  $("#play").innerHTML=S.playing?IC.stop+"STOP":IC.play+"PLAY";
   $("#play").classList.toggle("run",S.playing);
   $("#mute").classList.toggle("on",S.mute);
-  $("#mute").textContent=S.mute?"🔇 Solo visual":"🔊 Sonido";
+  $("#mute").innerHTML=S.mute?IC.spkx+"Solo visual":IC.spk+"Sonido";
   const sn=$("#songName");sn.textContent="";
   if(songs[S.cur]){const sm=document.createElement("small");sm.textContent=(S.cur+1)+"/"+songs.length;sn.append(sm,songs[S.cur].name);}else sn.textContent="Modo libre";
   $("#apOn").textContent=autoPlay?"ON":"OFF";$("#apOn").classList.toggle("on",autoPlay);
@@ -577,7 +601,7 @@ function load(i){
   S.acc=Array.isArray(s.acc)?s.acc.slice():null;fixAcc();
   ui();
   if(autoPlay||S.playing)start(); // arranque inmediato en el pulso 1, sin silencios
-  toast("▶ "+s.name+" · "+S.bpm+" BPM");
+  toast(s.name+" · "+S.bpm+" BPM");
 }
 const step=d=>{if(!songs.length)return;load(((S.cur<0?(d>0?-1:0):S.cur)+d+songs.length)%songs.length)};
 $("#prev").onclick=()=>step(-1);
@@ -592,12 +616,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const customAcc=s=>Array.isArray(s.acc)&&s.acc.some((v,i)=>v!==(i?1:2));
 function renderList(){
   const L=$("#list");
-  if(!songs.length){L.innerHTML='<p class="hint">Aún no hay canciones. Agrega la primera abajo.</p>';return}
+  if(!songs.length){L.innerHTML='<p class="hint">Todavía no hay canciones. Agregá la primera acá abajo.</p>';return}
   L.innerHTML=songs.map((s,i)=>`<div class="it${i===S.cur?" cur":""}" data-i="${i}">
     <button class="t" data-a="go"><span class="n">${i+1}</span>${esc(s.name)}<small>${esc(s.timeSignature)}${/^(6|9|12)\/8$/.test(s.timeSignature)?(sComp(s)==="eighth"?" ♪":" ♩."):""} · ${SUBI[sSub(s)]} ${SUBS[sSub(s)]}${customAcc(s)?" · acentos":""}</small></button>
     <div class="b">${+s.bpm}<small>BPM</small></div>
-    <div class="acts"><button data-a="up" aria-label="Subir">▲</button><button data-a="dn" aria-label="Bajar">▼</button>
-    <button data-a="ed" aria-label="Editar">✎</button><button class="rm" data-a="rm" aria-label="Borrar">✕</button></div></div>`).join("");
+    <div class="acts"><button data-a="up" aria-label="Subir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button data-a="dn" aria-label="Bajar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button data-a="ed" aria-label="Editar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button class="rm" data-a="rm" aria-label="Borrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>`).join("");
 }
 $("#list").onclick=e=>{
   const b=e.target.closest("button[data-a]");if(!b)return;
